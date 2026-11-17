@@ -6,7 +6,6 @@
 
 ![Status](https://img.shields.io/badge/status-proposal-blue)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
-![LaTeX](https://img.shields.io/badge/proposal-XeLaTeX-008080?logo=latex&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 </div>
@@ -29,28 +28,6 @@ This project studies that problem on a binary motor-imagery task and asks:
    - **Zero-shot**: threshold calibrated on other subjects only
    - **Few-shot**: threshold calibrated with ~20 labeled trials from the target subject
 4. **Selective classification** – Abstain when the prediction set is ambiguous; report the risk–coverage trade-off.
-
-## 🧪 Method at a Glance
-
-```mermaid
-flowchart LR
-    A[EEG signals] --> B[Band-pass 8-30 Hz]
-    B --> C[CSP features]
-    C --> D[Logistic Regression / SVM]
-    D --> E[Calibration<br/>Platt / Isotonic]
-    D --> F[Split Conformal<br/>Zero-shot vs Few-shot]
-    F --> G[Selective prediction<br/>accept / abstain]
-```
-
-**Evaluation protocol (LOSO, 14 folds).** In each fold:
-
-| Split | Subjects | Used for |
-|---|---|---|
-| `D_train` | 11 | Fitting CSP and the model |
-| `D_cal` | 2 | Calibrators and conformal threshold |
-| `D_test` | 1 (held out) | Final evaluation only |
-
-CSP is fitted **only** on training data to avoid information leakage.
 
 ## 📊 Dataset
 
@@ -80,27 +57,6 @@ CSP is fitted **only** on training data to avoid information leakage.
 └── README.md
 ```
 
-## 🚀 Getting Started
-
-**Install dependencies**
-
-```bash
-git clone https://github.com/<your-username>/eeg-conformal-selective.git
-cd eeg-conformal-selective
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-**Build the proposal PDF**
-
-The proposal is written in Persian and needs **XeLaTeX** plus the fonts *XB Niloofar* and *Times New Roman*.
-
-```bash
-cd proposal
-xelatex proposal.tex
-xelatex proposal.tex   # run twice for the table of contents
-```
-
 ## ⚠️ Scope and Limitations
 
 - Only 14 subjects: results are reported as **preliminary empirical evidence**, not claims about all EEG users.
@@ -126,7 +82,7 @@ xelatex proposal.tex   # run twice for the table of contents
 
 ## 👤 Author
 
-**Ali Taghizadeh** (علی تقی‌زاده)
+**Ali Taghizadeh** 
 B.Sc. Computer Science, Amirkabir University of Technology · Aban 1405 (Nov 2026)
 
 ## 📄 License
