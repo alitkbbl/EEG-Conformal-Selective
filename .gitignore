@@ -1,0 +1,23 @@
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Data (downloaded automatically by MOABB)
+data/
+mne_data/
+
+# OS / editor
+.DS_Store
+.vscode/
