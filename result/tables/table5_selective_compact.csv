@@ -1,0 +1,16 @@
+Dataset,Rule,Decisive rate (%),Selective risk (%)
+BNCI2014-002,No abstention,100.0 ± 0.0,36.0 ± 14.0
+BNCI2014-002,Confidence threshold (max p ≥ 0.90),2.8 ± 8.1,23.8 ± 26.2
+BNCI2014-002,CP singleton (Standard),37.2 ± 29.2,23.3 ± 20.8
+BNCI2014-002,CP singleton (Mondrian),37.5 ± 32.4,23.8 ± 23.7
+BNCI2014-002,AURC (oracle),--,27.5 ± 16.1 (8.9 ± 5.7)
+BNCI2014-001,No abstention,100.0 ± 0.0,30.5 ± 13.4
+BNCI2014-001,Confidence threshold (max p ≥ 0.90),7.3 ± 7.2,14.3 ± 25.9
+BNCI2014-001,CP singleton (Standard),50.7 ± 21.2,23.5 ± 18.3
+BNCI2014-001,CP singleton (Mondrian),51.2 ± 21.9,23.4 ± 18.5
+BNCI2014-001,AURC (oracle),--,22.4 ± 17.5 (6.4 ± 4.7)
+Cho2017,No abstention,100.0 ± 0.0,39.5 ± 10.7
+Cho2017,Confidence threshold (max p ≥ 0.90),0.3 ± 0.9,32.4 ± 38.3
+Cho2017,CP singleton (Standard),31.0 ± 24.3,31.6 ± 22.7
+Cho2017,CP singleton (Mondrian),31.5 ± 24.5,30.7 ± 20.6
+Cho2017,AURC (oracle),--,32.1 ± 13.4 (10.1 ± 4.5)

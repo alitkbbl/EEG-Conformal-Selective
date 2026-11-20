@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering
+\caption{Selective classification under LOSO (CSP; mean$\pm$SD across subjects). CP singleton and confidence thresholding rank trials identically and differ only in the operating point. AURC row: mean AURC (mean oracle AURC), in \%.}
+\label{tab:selective_compact}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{p{1.5in}cc}
+\toprule
+\textbf{Rule} & \textbf{Decisive (\%)} & \textbf{Sel. risk (\%)} \\
+\midrule
+\multicolumn{3}{l}{\textit{BNCI2014-002}} \\
+No abstention & 100.0$\pm$0.0 & 36.0$\pm$14.0 \\
+Confidence threshold ($\max_y \hat{p}_y \ge 0.90$) & 2.8$\pm$8.1 & 23.8$\pm$26.2 \\
+CP singleton (Standard) & 37.2$\pm$29.2 & 23.3$\pm$20.8 \\
+CP singleton (Mondrian) & 37.5$\pm$32.4 & 23.8$\pm$23.7 \\
+AURC (oracle) & -- & 27.5 (8.9) \\
+\midrule
+\multicolumn{3}{l}{\textit{BNCI2014-001}} \\
+No abstention & 100.0$\pm$0.0 & 30.5$\pm$13.4 \\
+Confidence threshold ($\max_y \hat{p}_y \ge 0.90$) & 7.3$\pm$7.2 & 14.3$\pm$25.9 \\
+CP singleton (Standard) & 50.7$\pm$21.2 & 23.5$\pm$18.3 \\
+CP singleton (Mondrian) & 51.2$\pm$21.9 & 23.4$\pm$18.5 \\
+AURC (oracle) & -- & 22.4 (6.4) \\
+\midrule
+\multicolumn{3}{l}{\textit{Cho2017}} \\
+No abstention & 100.0$\pm$0.0 & 39.5$\pm$10.7 \\
+Confidence threshold ($\max_y \hat{p}_y \ge 0.90$) & 0.3$\pm$0.9 & 32.4$\pm$38.3 \\
+CP singleton (Standard) & 31.0$\pm$24.3 & 31.6$\pm$22.7 \\
+CP singleton (Mondrian) & 31.5$\pm$24.5 & 30.7$\pm$20.6 \\
+AURC (oracle) & -- & 32.1 (10.1) \\
+\bottomrule
+\end{tabular}
+\end{table}

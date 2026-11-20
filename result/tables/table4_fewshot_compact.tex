@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\caption{Few-shot conformal recalibration (CSP; $n\in\{10,20,40,80\}$; $n=5$ is omitted because $\lceil (n+1)(1-\alpha)\rceil = 6 > n$ gives vacuous prediction sets at $\alpha=0.10$). Cov.: mean over subjects of the seed-averaged coverage (\%). Run: share (\%) of individual runs (subject $\times$ seed; one run per subject for the chronological protocols) with coverage $<85\%$. Subj.: share (\%) of subjects whose seed-averaged coverage is $<85\%$ (identical to Run for the chronological protocols). n/a: Cho2017 stores trials grouped by class, so chronological protocols are not meaningful.}
+\label{tab:fewshot_compact}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lccccccccccccc}
+\toprule
+ & & \multicolumn{3}{c}{Random} & \multicolumn{3}{c}{Src. ctrl.} & \multicolumn{3}{c}{Chrono} & \multicolumn{3}{c}{Src. ctrl. (chrono)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}
+\textbf{Dataset} & $n$ & Cov. & Run & Subj. & Cov. & Run & Subj. & Cov. & Run & Subj. & Cov. & Run & Subj. \\
+\midrule
+\multirow{4}{*}{BNCI2014-002} & 10 & 90.8 & 21.0 & 0 & 90.3 & 24.5 & 21 & 91.4 & 14.3 & 14 & 90.2 & 24.5 & 21 \\
+ & 20 & 90.2 & 16.4 & 0 & 90.5 & 25.2 & 29 & 92.2 & 7.1 & 7 & 90.6 & 25.7 & 29 \\
+ & 40 & 90.8 & 11.9 & 0 & 90.8 & 25.2 & 29 & 90.0 & 21.4 & 21 & 90.9 & 25.0 & 29 \\
+ & 80 & 90.2 & 9.5 & 0 & 90.5 & 25.5 & 29 & 87.4 & 28.6 & 29 & 90.8 & 19.8 & 21 \\
+\midrule
+\multirow{4}{*}{BNCI2014-001} & 10 & 92.2 & 15.6 & 0 & 91.6 & 20.4 & 11 & 84.3 & 66.7 & 67 & 91.5 & 20.0 & 11 \\
+ & 20 & 90.3 & 19.3 & 0 & 89.8 & 28.1 & 22 & 88.0 & 33.3 & 33 & 89.7 & 28.1 & 22 \\
+ & 40 & 90.3 & 14.1 & 0 & 90.4 & 24.8 & 22 & 90.0 & 22.2 & 22 & 90.4 & 22.6 & 22 \\
+ & 80 & 90.1 & 11.9 & 0 & 90.3 & 24.4 & 22 & 89.7 & 22.2 & 22 & 90.3 & 23.7 & 22 \\
+\midrule
+\multirow{4}{*}{Cho2017} & 10 & 91.4 & 18.9 & 0 & 91.2 & 22.2 & 16 & n/a & n/a & n/a & n/a & n/a & n/a \\
+ & 20 & 90.9 & 15.3 & 0 & 90.5 & 23.2 & 18 & n/a & n/a & n/a & n/a & n/a & n/a \\
+ & 40 & 90.4 & 14.4 & 0 & 90.2 & 22.6 & 20 & n/a & n/a & n/a & n/a & n/a & n/a \\
+ & 80 & 90.1 & 10.7 & 0 & 90.1 & 21.1 & 20 & n/a & n/a & n/a & n/a & n/a & n/a \\
+\bottomrule
+\end{tabular}
+\end{table*}

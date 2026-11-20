@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{Within-Subject vs. Calibration-Size-Matched and Full-Calibration Zero-Shot LOSO Classification, Probability Calibration, and Split Conformal Metrics ($\alpha = 0.10$, Mean $\pm$ SD across Subjects). LOSO (matched): calibration set subsampled to the size of the within-subject calibration fold.}
+\label{tab:matched_baseline}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Protocol} & \textbf{Acc. (\%)} & \textbf{ECE} & \textbf{Cov. (\%)} & \textbf{Set Size} \\
+\midrule
+\multicolumn{5}{l}{\textit{BNCI2014-002 ($N=14$)}} \\
+Within-subject & 77.7$\pm$12.9 & 0.067$\pm$0.036 & 90.9$\pm$1.2 & 1.34$\pm$0.25 \\
+LOSO (matched) & 64.0$\pm$14.0 & 0.152$\pm$0.076 & 91.1$\pm$11.1 & 1.67$\pm$0.25 \\
+LOSO (full) & 64.0$\pm$14.0 & 0.152$\pm$0.076 & 90.2$\pm$12.7 & 1.63$\pm$0.29 \\
+\midrule
+\multicolumn{5}{l}{\textit{BNCI2014-001 ($N=9$)}} \\
+Within-subject & 77.7$\pm$15.5 & 0.063$\pm$0.046 & 91.3$\pm$1.3 & 1.34$\pm$0.32 \\
+LOSO (matched) & 69.5$\pm$13.4 & 0.089$\pm$0.036 & 91.9$\pm$6.2 & 1.55$\pm$0.22 \\
+LOSO (full) & 69.5$\pm$13.4 & 0.089$\pm$0.036 & 90.1$\pm$7.0 & 1.49$\pm$0.21 \\
+\midrule
+\multicolumn{5}{l}{\textit{Cho2017 ($N=49$)}} \\
+Within-subject & 63.5$\pm$11.6 & 0.155$\pm$0.066 & 90.3$\pm$1.3 & 1.61$\pm$0.22 \\
+LOSO (matched) & 60.5$\pm$10.7 & 0.109$\pm$0.078 & 90.2$\pm$11.0 & 1.70$\pm$0.22 \\
+LOSO (full) & 60.5$\pm$10.7 & 0.109$\pm$0.078 & 90.0$\pm$12.0 & 1.69$\pm$0.24 \\
+\bottomrule
+\end{tabular}
+\end{table}

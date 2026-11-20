@@ -1,0 +1,3 @@
+# Chronological analyses are invalid for: Cho2017
+
+MOABB returns these trials grouped by class, so the first n stored trials contain a single class (checked automatically from the covariance cache). 'Chronological few-shot', 'source control (chrono test)' and the within-session block (drift) analyses therefore measure class composition, not time. The affected rows remain in the raw files for completeness but must NOT be interpreted: `tables/table3_fewshot.csv`, `tables/table7_min_n.csv`, `tables/stats_all_tests.csv` (family F4, contrasts with 'chrono'), `data/fewshot_per_run.csv`, `data/fewshot_per_subject.csv`, `data/temporal_drift.csv`, `figures/fig08_*`, `figures/fig09_*`. Random few-shot, source-subsample control, WS and LOSO results are unaffected.
