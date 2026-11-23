@@ -5,12 +5,13 @@
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![MOABB](https://img.shields.io/badge/Data-MOABB-0A7BBB)](https://github.com/NeuroTechX/moabb)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![MNE](https://img.shields.io/badge/MNE--Python-EEG-5B8DB8)](https://mne.tools/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![SciPy](https://img.shields.io/badge/SciPy-Wilcoxon%20%7C%20Bootstrap-8CAAE6?logo=scipy&logoColor=white)](https://scipy.org/)
 [![Conformal Prediction](https://img.shields.io/badge/Uncertainty-Conformal%20Prediction-8A2BE2)](#conformal-prediction-strategies)
-[![Paper](https://img.shields.io/badge/Paper-IEEEtran%20(LaTeX)-B31B1B)](result/papar.pdf)
-[![Status](https://img.shields.io/badge/Status-Preprint%20v1-orange)](#-citation)
-[![Reproducible](https://img.shields.io/badge/Reproducible-Yes-brightgreen)](#-reproducing-the-results)
+[![Calibration](https://img.shields.io/badge/Calibration-Platt%20%7C%20Isotonic-2E8B57)](#classifier-and-post-hoc-calibration)
+[![Features](https://img.shields.io/badge/Features-CSP%20%7C%20EA%20%7C%20Tangent%20Space-C0392B)](#feature-pipelines)
+[![Statistics](https://img.shields.io/badge/Stats-Paired%20Wilcoxon%20%2B%20Holm-34495E)](#-metrics-and-statistical-testing)
 
 **A leakage-free, subject-level audit of probability calibration, split conformal prediction, and selective classification across 72 subjects and 3 public MI-EEG benchmarks.**
 
@@ -34,12 +35,9 @@
 - [Validation Protocols](#-validation-protocols)
 - [Metrics and Statistical Testing](#-metrics-and-statistical-testing)
 - [Results](#-results)
-- [Repository Structure](#-repository-structure)
 - [Quick Start](#-quick-start)
 - [Reproducing the Results](#-reproducing-the-results)
 - [Known Caveats](#-known-caveats)
-- [Limitations and Future Work](#-limitations-and-future-work)
-- [Citation](#-citation)
 - [License](#-license)
 - [Contact](#-contact)
 
@@ -193,51 +191,6 @@ Cho2017 excludes subjects 32, 46, and 49 (corrupted data per benchmark documenta
 | BNCI2014-001 | 30.5 | 23.5 | 50.7 | 7.3 |
 | Cho2017 | 39.5 | 31.6 | 31.0 | 0.3 |
 
-### Figures
-
-| | |
-|---|---|
-| ![Fig 1](result/figures/fig1_ws_vs_loso.png) | ![Fig 2](result/figures/fig2_zeroshot_comparison.png) |
-| **Fig. 1.** Within-subject vs. LOSO coverage | **Fig. 2.** Zero-shot conformal strategies vs. alignment |
-| ![Fig 3](result/figures/fig3_fewshot_recovery.png) | ![Fig 5](result/figures/fig5_selective_risk_coverage.png) |
-| **Fig. 3.** Few-shot target recalibration | **Fig. 5.** Selective risk–coverage |
-
-<p align="center">
-  <img src="result/figures/fig4_temporal_drift.png" width="55%" alt="Temporal drift"/><br/>
-  <b>Fig. 4.</b> Within-session temporal stability on trial-order-valid cohorts
-</p>
-
-All full tables (CSV and LaTeX) are in [`result/tables/`](result/tables/). Additional analyses are in [`result/supplementary/`](result/supplementary/).
-
----
-
-## 📁 Repository Structure
-
-```text
-.
-├── proposal/
-│   ├── Proposal_University.pdf        # Bachelor project proposal (Persian)
-│   └── Proposal_University.tex        # XeLaTeX source
-├── result/
-│   ├── figures/                       # Paper figures (PDF + PNG), fig1 to fig5
-│   ├── tables/                        # Paper tables (CSV + LaTeX), table1 to table5
-│   ├── supplementary/                 # Extra data, figures, tables, original summaries
-│   │   ├── NOTE_degenerate_n5.md      # Why n = 5 is vacuous at alpha = 0.10
-│   │   └── NOTE_trial_order_invalid_chrono.md  # Cho2017 class-ordering artifact
-│   ├── BUILD_REPORT.md                # Build / run report
-│   ├── paper_numbers_clean.md         # Clean list of every number used in the paper
-│   ├── papar.tex                      # Paper source (IEEEtran)
-│   └── papar.pdf                      # Compiled paper
-├── src/
-│   ├── bci_conformal_experiments.py   # Main experiment pipeline
-│   ├── make_for_journal.py            # Builds paper-ready tables and figures
-│   └── run.ipynb                      # Notebook runner
-├── .gitignore
-├── LICENSE                            # MIT
-├── README.md
-└── requirements.txt
-```
-
 ---
 
 ## 🚀 Quick Start
@@ -308,31 +261,6 @@ Design choices that keep the evaluation **leakage-free**:
 - **n = 5 is excluded.** At α = 0.10 it gives vacuous prediction sets. See [`NOTE_degenerate_n5.md`](result/supplementary/NOTE_degenerate_n5.md).
 - **Statistical power.** BNCI2014-001 (N = 9) and BNCI2014-002 (N = 14) have limited power after multiplicity correction. The strongest significance results are on Cho2017 (N = 49).
 - **Covariance-weighted CP** is an empirical heuristic with no formal finite-sample guarantee under distribution shift.
-
----
-
-## 🔭 Limitations and Future Work
-
-- Extend the audit to end-to-end deep architectures (e.g., EEGNet, transformers).
-- Evaluate online **Adaptive Conformal Inference** on multi-session datasets with verified chronological timestamps.
-- Explore principled density-ratio estimation for weighted conformal prediction on the nonconformity scores.
-- Extend to multi-class MI paradigms and additional BCI datasets.
-
----
-
-## 📚 Citation
-
-This work is currently a first-version preprint and has not been submitted to a journal. If you use this code or findings, please cite:
-
-```bibtex
-@misc{taghizadeh2026conformalmi,
-  author       = {Taghizadeh, Ali},
-  title        = {Statistical Evaluation of Uncertainty, Probability Calibration, and Conformal Selective Classification under Cross-Subject Distribution Shift in Motor Imagery {EEG}},
-  year         = {2026},
-  howpublished = {\url{https://github.com/alitkbbl/EEG-Conformal-Selective}},
-  note         = {Preprint, version 1}
-}
-```
 
 ---
 
