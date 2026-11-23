@@ -15,7 +15,7 @@
 
 **A leakage-free, subject-level audit of probability calibration, split conformal prediction, and selective classification across 72 subjects and 3 public MI-EEG benchmarks.**
 
-[Paper (PDF)](result/papar.pdf) · [Proposal](proposal/Proposal_University.pdf) · [Results](#-results) · [Quick Start](#-quick-start) · [Citation](#-citation)
+[Paper (PDF)](result/papar.pdf) · [Proposal](proposal/Proposal_University.pdf) · [Results](#-results) · [Quick Start](#-quick-start)
 
 </div>
 
