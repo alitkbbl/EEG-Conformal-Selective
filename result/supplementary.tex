@@ -1,0 +1,104 @@
+\documentclass[journal,onecolumn,10pt]{IEEEtran}
+
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\renewcommand{\thesection}{S-\Roman{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\intextsep}{6pt}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	citecolor=blue,
+	urlcolor=blue
+}
+
+\begin{document}
+	
+	\title{Supplementary Material: Statistical Evaluation of Uncertainty, Probability Calibration, and Conformal Selective Classification under Cross-Subject Distribution Shift in Motor Imagery EEG}
+	
+	\author{Ali Taghizadeh%
+		\thanks{A. Taghizadeh is with the Department of Mathematics and Computer Science, Amirkabir University of Technology (Tehran Polytechnic), Tehran, Iran.}}
+	
+	\maketitle
+	\vspace{-2em}
+	
+	\section{Threshold and $\alpha$-Level Sensitivity}
+	\label{supp:sens}
+	Table~\ref{tab:supp_sens} summarizes pooled ($N=72$) sensitivity of Standard Conformal Prediction across under-coverage thresholds ($80\%, 85\%, 88\%$) at $\alpha = 0.10$ and across nominal miscoverage levels ($\alpha \in \{0.05, 0.10, 0.20\}$), confirming that subject-level coverage breakdown under Leave-One-Subject-Out (LOSO) shift is not an artifact of a specific cutoff or significance level.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Pooled ($N=72$) Sensitivity of Standard CP Across Thresholds ($\alpha=0.10$) and $\alpha \in \{0.05, 0.10, 0.20\}$ (Clopper--Pearson 95\% CIs).}
+		\label{tab:supp_sens}
+		\small
+		\setlength{\tabcolsep}{5.5pt}
+		\resizebox{\textwidth}{!}{%
+			\begin{tabular}{llcccccc}
+				\toprule
+				\textbf{Pipeline} & \textbf{Protocol ($\alpha$)} & \textbf{Cov.\ (\%)} & \textbf{$|\mathrm{Cov}-(1-\alpha)|$ (pp)} & \textbf{Set Size} & \textbf{Under $<80\%$} & \textbf{Under $<1-\alpha-5\text{pp}$} & \textbf{Under $<88\%$} \\
+				\midrule
+				CSP & WS ($\alpha=0.10$) & 90.6 $\pm$ 1.3 & 1.2 $\pm$ 0.8 & 1.52 $\pm$ 0.27 & 0.0\% [0.0, 5.0] & 0.0\% (0/72) [0.0, 5.0] & 4.2\% [0.9, 11.7] \\
+				CSP & LOSO-full ($\alpha=0.10$) & 90.0 $\pm$ 11.5 & 8.7 $\pm$ 7.5 & 1.65 $\pm$ 0.26 & 13.9\% [6.9, 24.1] & 22.2\% (16/72) [13.3, 33.6] & 29.2\% [19.0, 41.1] \\
+				EA-CSP & LOSO-full ($\alpha=0.10$) & 90.0 $\pm$ 9.4 & 6.6 $\pm$ 6.7 & 1.56 $\pm$ 0.21 & 8.3\% [3.1, 17.3] & 20.8\% (15/72) [12.2, 32.0] & 29.2\% [19.0, 41.1] \\
+				TS & LOSO-full ($\alpha=0.10$) & 90.0 $\pm$ 10.1 & 6.6 $\pm$ 7.6 & 1.64 $\pm$ 0.20 & 11.1\% [4.9, 20.7] & 13.9\% (10/72) [6.9, 24.1] & 25.0\% [15.5, 36.6] \\
+				\midrule
+				CSP & WS / LOSO-full ($\alpha=0.05$) & 95.6 / 95.1 & 1.2 / 5.7 & 1.69 / 1.82 & -- & 0.0\% / 13.9\% (10/72) & -- \\
+				CSP & WS / LOSO-full ($\alpha=0.20$) & 80.7 / 80.2 & 1.3 / 10.6 & 1.28 / 1.39 & -- & 0.0\% / 29.2\% (21/72) & -- \\
+				\bottomrule
+		\end{tabular}}
+	\end{table}
+	
+	\section{Chronological Prefix Audit}
+	\label{supp:prefix}
+	Table~\ref{tab:supp_prefix} documents the class-grouped storage artifact in \texttt{MOABB} Cho2017: across all $49/49$ subjects ($100\%$), the first $10$--$80$ stored trials contain exclusively class-0 trials ($0.0\%$ class-1 share), producing an artificial $\approx 75\%$--$78\%$ apparent coverage under naive prefix slicing. Chronological few-shot and temporal drift evaluations in the main text are therefore restricted to BNCI2014-002 and BNCI2014-001 ($0\%$ single-class prefixes).
+	
+	\begin{table}[H]
+		\centering
+		\caption{Audit of First-$n$ Stored Trials (CSP-LR, $\alpha=0.10$).}
+		\label{tab:supp_prefix}
+		\small
+		\setlength{\tabcolsep}{10pt}
+		\begin{tabular}{lcccc}
+			\toprule
+			\textbf{Dataset ($N$)} & \textbf{$n$} & \textbf{Class-1 (\%)} & \textbf{Single-Class} & \textbf{Apparent Cov.\ (\%)} \\
+			\midrule
+			BNCI2014-002 ($14$) & 10 / 20 / 40 / 80 & 49.3--50.0 & 0/14 (0.0\%) & 91.4 / 92.2 / 90.0 / 87.4 \\
+			BNCI2014-001 ($9$) & 10 / 20 / 40 / 80 & 46.7--54.4 & 0/9 (0.0\%) & 84.3 / 88.0 / 90.0 / 89.7 \\
+			Cho2017 ($49$) & 10 / 20 / 40 / 80 & \textbf{0.0 $\pm$ 0.0} & \textbf{49/49 (100\%)} & \textbf{78.3 / 76.3 / 77.9 / 74.8} \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\section{Unsupervised High-Risk Subject Prediction}
+	\label{supp:risk}
+	Table~\ref{tab:supp_risk} reports exploratory within-dataset rank Spearman correlations with $|\mathrm{Cov}-0.90|$ and out-of-sample LOSO AUC for flagging severely under-covered target subjects ($<85\%$) using unlabeled shift diagnostics in raw CSP space (\texttt{csp\_raw}). None of the unlabeled predictors reliably screen failing users out of sample (LOSO AUC $0.411$--$0.604$, all $95\%$ CIs spanning $0.50$).
+	
+	\begin{table}[H]
+		\centering
+		\caption{Pooled ($N=72$, $16/72$ Under-Covered Events, CSP-LR) Unlabeled Risk Prediction.}
+		\label{tab:supp_risk}
+		\small
+		\setlength{\tabcolsep}{12pt}
+		\begin{tabular}{lcc}
+			\toprule
+			\textbf{Unlabeled Predictor (\texttt{csp\_raw})} & \textbf{Spearman $\rho$ (Within-DS Ranks)} & \textbf{LOSO AUC [95\% CI]} \\
+			\midrule
+			$\mathrm{ESS}/n_{\mathrm{src}}$ & $-0.178$ $[-0.389, 0.057]$ & 0.542 [0.367, 0.694] \\
+			OOF Domain AUC & $+0.220$ $[-0.012, 0.429]$ & 0.411 [0.259, 0.557] \\
+			Mean $\log w(\mathbf{x}_{\mathrm{test}})$ & $+0.185$ $[-0.054, 0.405]$ & 0.604 [0.433, 0.753] \\
+			Riemannian dist.\ to source mean & $+0.196$ $[-0.037, 0.406]$ & 0.575 [0.421, 0.721] \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+\end{document}
