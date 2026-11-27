@@ -16,7 +16,7 @@
 
 **A leakage-free, subject-level audit of probability calibration, split conformal prediction, density-ratio weighting, conformal risk control, and selective classification across 72 subjects and 3 public MI-EEG benchmarks, from linear and Riemannian pipelines to EEGNet.**
 
-[Paper (PDF)](result/papar.pdf) · [Proposal](proposal/Proposal_University.pdf) · [Results](#-results) · [Quick Start](#-quick-start)
+[Paper (PDF)](result/paper.pdf) · [Proposal](proposal/Proposal_University.pdf) · [Results](#-results) · [Quick Start](#-quick-start)
 
 </div>
 
@@ -315,7 +315,6 @@ python src/run_extensions_part2.py --section 5       # EEGNet (GPU)
 | Build paper-ready tables and figures | `python src/make_for_journal.py` | `result/tables/`, `result/figures/` |
 | Interactive run | open `src/run.ipynb` in Jupyter | Same pipeline in notebook form |
 
-Every number in the paper is listed in [`result/paper_numbers_clean.md`](result/paper_numbers_clean.md), and build details are in [`result/BUILD_REPORT.md`](result/BUILD_REPORT.md).
 
 ### Extension script options
 
