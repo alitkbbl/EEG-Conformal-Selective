@@ -6,7 +6,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![MOABB](https://img.shields.io/badge/Data-MOABB-0A7BBB)](https://github.com/NeuroTechX/moabb)
 [![MNE](https://img.shields.io/badge/MNE--Python-EEG-5B8DB8)](https://mne.tools/)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EEGNet-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![SciPy](https://img.shields.io/badge/SciPy-Wilcoxon%20%7C%20Bootstrap-8CAAE6?logo=scipy&logoColor=white)](https://scipy.org/)
 [![Conformal Prediction](https://img.shields.io/badge/Uncertainty-Conformal%20Prediction%20%7C%20CRC-8A2BE2)](#conformal-prediction-strategies)
