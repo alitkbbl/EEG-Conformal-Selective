@@ -1,6 +1,7 @@
-\documentclass[journal,onecolumn,10pt]{IEEEtran}
+\documentclass[preprint,12pt]{elsarticle}
 
-\usepackage[margin=0.65in]{geometry}
+\journal{Biomedical Signal Processing and Control}
+
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -8,6 +9,7 @@
 \usepackage{multirow}
 \usepackage{float}
 \usepackage{xcolor}
+\usepackage{adjustbox}
 \usepackage{hyperref}
 
 \renewcommand{\thesection}{S-\Roman{section}}
@@ -24,15 +26,23 @@
 
 \begin{document}
 	
-	\title{Supplementary Material: Statistical Evaluation of Uncertainty, Probability Calibration, and Conformal Selective Classification under Cross-Subject Distribution Shift in Motor Imagery EEG}
-	
-	\author{Ali Taghizadeh, Arian Nouri, Amirhossein Ramezanpour, Amirhossein Ghatari, and Golnaz Baghdadi%
-		\thanks{A. Taghizadeh and A. Ghatari are with the Department of Mathematics and Computer Science, Amirkabir University of Technology (Tehran Polytechnic), Tehran, Iran.}%
-		\thanks{A. Nouri and A. Ramezanpour are with the Amirkabir University of Technology (Tehran Polytechnic), Tehran, Iran.}%
-		\thanks{G. Baghdadi (corresponding author) is with the Department of Biomedical Engineering, Amirkabir University of Technology (Tehran Polytechnic), Tehran, Iran.}}
-	
-	\maketitle
-	\vspace{-2em}
+	\begin{frontmatter}
+		
+		\title{Supplementary Material: Statistical Evaluation of Uncertainty, Probability Calibration, and Conformal Selective Classification under Cross-Subject Distribution Shift in Motor Imagery EEG}
+		
+		\author[aut1]{Ali Taghizadeh}
+		\author[aut2]{Arian Nouri}
+		\author[aut2]{Amirhossein Ramezanpour}
+		\author[aut1]{Amirhossein Ghatari}
+		\author[aut3]{Golnaz Baghdadi\corref{cor1}}
+		\ead{baghdadi@aut.ac.ir}
+		\cortext[cor1]{Corresponding author.}
+		
+		\affiliation[aut1]{organization={Department of Mathematics and Computer Science, Amirkabir University of Technology (Tehran Polytechnic)}, city={Tehran}, country={Iran}}
+		\affiliation[aut2]{organization={Amirkabir University of Technology (Tehran Polytechnic)}, city={Tehran}, country={Iran}}
+		\affiliation[aut3]{organization={Department of Biomedical Engineering, Amirkabir University of Technology (Tehran Polytechnic)}, city={Tehran}, country={Iran}}
+		
+	\end{frontmatter}
 	
 	\section{Threshold and $\alpha$-Level Sensitivity}
 	\label{supp:sens}
@@ -44,7 +54,7 @@
 		\label{tab:supp_sens}
 		\small
 		\setlength{\tabcolsep}{5.5pt}
-		\resizebox{\textwidth}{!}{%
+		\adjustbox{max width=\textwidth}{%
 			\begin{tabular}{llcccccc}
 				\toprule
 				\textbf{Pipeline} & \textbf{Protocol ($\alpha$)} & \textbf{Cov.\ (\%)} & \textbf{$|\mathrm{Cov}-(1-\alpha)|$ (pp)} & \textbf{Set Size} & \textbf{Under $<80\%$} & \textbf{Under $<1-\alpha-5\text{pp}$} & \textbf{Under $<88\%$} \\
