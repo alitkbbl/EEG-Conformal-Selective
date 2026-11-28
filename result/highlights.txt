@@ -1,0 +1,4 @@
+Mean LOSO conformal coverage near 90% hides under-coverage in 22% of unseen MI users
+Platt, isotonic, Mondrian and density-ratio weighting fail to fix per-user coverage
+60-110 labeled target trials bound single-run under-coverage risk at alpha=0.10
+Euclidean alignment adds 5-7 pp accuracy, yet about 20% of users stay under-covered
