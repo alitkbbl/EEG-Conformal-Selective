@@ -7,6 +7,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{multirow}
+\usepackage{makecell}
 \usepackage{float}
 \usepackage{xcolor}
 \usepackage{adjustbox}
@@ -14,8 +15,10 @@
 
 \renewcommand{\thesection}{S-\Roman{section}}
 \renewcommand{\thetable}{S\arabic{table}}
-\renewcommand{\arraystretch}{1.08}
-\setlength{\intextsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\intextsep}{8pt}
+\renewcommand{\cellalign}{c}      % makecell: center cells
+\renewcommand{\theadalign}{cc}
 
 \hypersetup{
 	colorlinks=true,
@@ -33,9 +36,9 @@
 		\author[aut1]{Ali Taghizadeh}
 		\author[aut2]{Arian Nouri}
 		\author[aut2]{Amirhossein Ramezanpour}
-		\author[aut1]{Amirhossein Ghatari}
-		\author[aut3]{Golnaz Baghdadi\corref{cor1}}
-		\ead{baghdadi@aut.ac.ir}
+		\author[aut3]{Golnaz Baghdadi}
+		\author[aut1]{Amirhossein Ghatari\corref{cor1}}
+		\ead{a.h.ghatari@aut.ac.ir}
 		\cortext[cor1]{Corresponding author.}
 		
 		\affiliation[aut1]{organization={Department of Mathematics and Computer Science, Amirkabir University of Technology (Tehran Polytechnic)}, city={Tehran}, country={Iran}}
@@ -46,26 +49,36 @@
 	
 	\section{Threshold and $\alpha$-Level Sensitivity}
 	\label{supp:sens}
-	Table~\ref{tab:supp_sens} summarizes pooled ($N=72$) sensitivity of Standard Conformal Prediction across under-coverage thresholds ($80\%, 85\%, 88\%$) at $\alpha = 0.10$ and across nominal miscoverage levels ($\alpha \in \{0.05, 0.10, 0.20\}$), confirming that subject-level coverage breakdown under Leave-One-Subject-Out (LOSO) shift is not an artifact of a specific cutoff or significance level.
+	Table~\ref{tab:supp_sens} summarizes pooled ($N=72$) sensitivity of Standard Conformal Prediction across under-coverage thresholds ($80\%, 85\%, 88\%$) at $\alpha = 0.10$ (upper block) and across nominal miscoverage levels ($\alpha \in \{0.05, 0.10, 0.20\}$) (lower block), confirming that subject-level coverage breakdown under Leave-One-Subject-Out (LOSO) shift is not an artifact of a specific cutoff or significance level.
 	
 	\begin{table}[H]
 		\centering
-		\caption{Pooled ($N=72$) Sensitivity of Standard CP Across Thresholds ($\alpha=0.10$) and $\alpha \in \{0.05, 0.10, 0.20\}$ (Clopper--Pearson 95\% CIs).}
+		\caption{Pooled ($N=72$) Sensitivity of Standard CP Across Thresholds ($\alpha=0.10$, upper block) and $\alpha \in \{0.05, 0.20\}$ (lower block). Under-coverage rates are given with Clopper--Pearson 95\% CIs in brackets; WS = within-subject.}
 		\label{tab:supp_sens}
-		\small
-		\setlength{\tabcolsep}{5.5pt}
+		\footnotesize
+		\setlength{\tabcolsep}{4pt}
+		
 		\adjustbox{max width=\textwidth}{%
-			\begin{tabular}{llcccccc}
+			\begin{tabular}{llccccccc}
 				\toprule
-				\textbf{Pipeline} & \textbf{Protocol ($\alpha$)} & \textbf{Cov.\ (\%)} & \textbf{$|\mathrm{Cov}-(1-\alpha)|$ (pp)} & \textbf{Set Size} & \textbf{Under $<80\%$} & \textbf{Under $<1-\alpha-5\text{pp}$} & \textbf{Under $<88\%$} \\
+				\textbf{Pipeline} & \textbf{Protocol} & \textbf{\makecell{Cov.\\(\%)}} & \textbf{\makecell{$|\mathrm{Cov}-(1-\alpha)|$\\(pp)}} & \textbf{\makecell{Set\\Size}} & \textbf{\makecell{Under\\$<80\%$}} & \textbf{\makecell{Under\\$<1-\alpha-5\,\mathrm{pp}$}} & \textbf{\makecell{Under\\$<88\%$}} \\
 				\midrule
-				CSP & WS ($\alpha=0.10$) & 90.6 $\pm$ 1.3 & 1.2 $\pm$ 0.8 & 1.52 $\pm$ 0.27 & 0.0\% [0.0, 5.0] & 0.0\% (0/72) [0.0, 5.0] & 4.2\% [0.9, 11.7] \\
-				CSP & LOSO-full ($\alpha=0.10$) & 90.0 $\pm$ 11.5 & 8.7 $\pm$ 7.5 & 1.65 $\pm$ 0.26 & 13.9\% [6.9, 24.1] & 22.2\% (16/72) [13.3, 33.6] & 29.2\% [19.0, 41.1] \\
-				EA-CSP & LOSO-full ($\alpha=0.10$) & 90.0 $\pm$ 9.4 & 6.6 $\pm$ 6.7 & 1.56 $\pm$ 0.21 & 8.3\% [3.1, 17.3] & 20.8\% (15/72) [12.2, 32.0] & 29.2\% [19.0, 41.1] \\
-				TS & LOSO-full ($\alpha=0.10$) & 90.0 $\pm$ 10.1 & 6.6 $\pm$ 7.6 & 1.64 $\pm$ 0.20 & 11.1\% [4.9, 20.7] & 13.9\% (10/72) [6.9, 24.1] & 25.0\% [15.5, 36.6] \\
+				CSP    & WS        & \makecell{90.6\\$\pm$ 1.3}  & \makecell{1.2\\$\pm$ 0.8} & \makecell{1.52\\$\pm$ 0.27} & \makecell{0.0\%\\{[0.0, 5.0]}}   & \makecell{0.0\% (0/72)\\{[0.0, 5.0]}}   & \makecell{4.2\%\\{[0.9, 11.7]}} \\
+				CSP    & LOSO-full & \makecell{90.0\\$\pm$ 11.5} & \makecell{8.7\\$\pm$ 7.5} & \makecell{1.65\\$\pm$ 0.26} & \makecell{13.9\%\\{[6.9, 24.1]}} & \makecell{22.2\% (16/72)\\{[13.3, 33.6]}} & \makecell{29.2\%\\{[19.0, 41.1]}} \\
+				EA-CSP & LOSO-full & \makecell{90.0\\$\pm$ 9.4}  & \makecell{6.6\\$\pm$ 6.7} & \makecell{1.56\\$\pm$ 0.21} & \makecell{8.3\%\\{[3.1, 17.3]}}  & \makecell{20.8\% (15/72)\\{[12.2, 32.0]}} & \makecell{29.2\%\\{[19.0, 41.1]}} \\
+				TS     & LOSO-full & \makecell{90.0\\$\pm$ 10.1} & \makecell{6.6\\$\pm$ 7.6} & \makecell{1.64\\$\pm$ 0.20} & \makecell{11.1\%\\{[4.9, 20.7]}} & \makecell{13.9\% (10/72)\\{[6.9, 24.1]}}  & \makecell{25.0\%\\{[15.5, 36.6]}} \\
+				\bottomrule
+		\end{tabular}}
+		
+		\vspace{10pt}
+		
+		\adjustbox{max width=\textwidth}{%
+			\begin{tabular}{lcccccc}
+				\toprule
+				\textbf{Pipeline} & \textbf{$\alpha$} & \textbf{\makecell{Cov.\ (\%)\\WS / LOSO-full}} & \textbf{\makecell{$|\mathrm{Cov}-(1-\alpha)|$ (pp)\\WS / LOSO-full}} & \textbf{\makecell{Set Size\\WS / LOSO-full}} & \textbf{\makecell{Under $<1-\alpha-5\,\mathrm{pp}$\\WS / LOSO-full}} \\
 				\midrule
-				CSP & WS / LOSO-full ($\alpha=0.05$) & 95.6 / 95.1 & 1.2 / 5.7 & 1.69 / 1.82 & -- & 0.0\% / 13.9\% (10/72) & -- \\
-				CSP & WS / LOSO-full ($\alpha=0.20$) & 80.7 / 80.2 & 1.3 / 10.6 & 1.28 / 1.39 & -- & 0.0\% / 29.2\% (21/72) & -- \\
+				CSP & 0.05 & 95.6 / 95.1 & 1.2 / 5.7  & 1.69 / 1.82 & 0.0\% / 13.9\% (10/72) \\
+				CSP & 0.20 & 80.7 / 80.2 & 1.3 / 10.6 & 1.28 / 1.39 & 0.0\% / 29.2\% (21/72) \\
 				\bottomrule
 		\end{tabular}}
 	\end{table}
@@ -78,17 +91,18 @@
 		\centering
 		\caption{Audit of First-$n$ Stored Trials (CSP-LR, $\alpha=0.10$).}
 		\label{tab:supp_prefix}
-		\small
-		\setlength{\tabcolsep}{10pt}
-		\begin{tabular}{lcccc}
-			\toprule
-			\textbf{Dataset ($N$)} & \textbf{$n$} & \textbf{Class-1 (\%)} & \textbf{Single-Class} & \textbf{Apparent Cov.\ (\%)} \\
-			\midrule
-			BNCI2014-002 ($14$) & 10 / 20 / 40 / 80 & 49.3--50.0 & 0/14 (0.0\%) & 91.4 / 92.2 / 90.0 / 87.4 \\
-			BNCI2014-001 ($9$) & 10 / 20 / 40 / 80 & 46.7--54.4 & 0/9 (0.0\%) & 84.3 / 88.0 / 90.0 / 89.7 \\
-			Cho2017 ($49$) & 10 / 20 / 40 / 80 & \textbf{0.0 $\pm$ 0.0} & \textbf{49/49 (100\%)} & \textbf{78.3 / 76.3 / 77.9 / 74.8} \\
-			\bottomrule
-		\end{tabular}
+		\footnotesize
+		\setlength{\tabcolsep}{5pt}
+		\adjustbox{max width=\textwidth}{%
+			\begin{tabular}{lcccc}
+				\toprule
+				\textbf{Dataset ($N$)} & \textbf{$n$} & \textbf{Class-1 (\%)} & \textbf{Single-Class} & \textbf{\makecell{Apparent\\Cov.\ (\%)}} \\
+				\midrule
+				BNCI2014-002 ($14$) & 10 / 20 / 40 / 80 & 49.3--50.0 & 0/14 (0.0\%) & 91.4 / 92.2 / 90.0 / 87.4 \\
+				BNCI2014-001 ($9$)  & 10 / 20 / 40 / 80 & 46.7--54.4 & 0/9 (0.0\%)  & 84.3 / 88.0 / 90.0 / 89.7 \\
+				Cho2017 ($49$)      & 10 / 20 / 40 / 80 & \textbf{0.0 $\pm$ 0.0} & \textbf{49/49 (100\%)} & \textbf{78.3 / 76.3 / 77.9 / 74.8} \\
+				\bottomrule
+		\end{tabular}}
 	\end{table}
 	
 	\section{Unsupervised High-Risk Subject Prediction}
@@ -99,18 +113,19 @@
 		\centering
 		\caption{Pooled ($N=72$, $16/72$ Under-Covered Events, CSP-LR) Unlabeled Risk Prediction.}
 		\label{tab:supp_risk}
-		\small
-		\setlength{\tabcolsep}{12pt}
-		\begin{tabular}{lcc}
-			\toprule
-			\textbf{Unlabeled Predictor (\texttt{csp\_raw})} & \textbf{Spearman $\rho$ (Within-DS Ranks)} & \textbf{LOSO AUC [95\% CI]} \\
-			\midrule
-			$\mathrm{ESS}/n_{\mathrm{src}}$ & $-0.178$ $[-0.389, 0.057]$ & 0.542 [0.367, 0.694] \\
-			OOF Domain AUC & $+0.220$ $[-0.012, 0.429]$ & 0.411 [0.259, 0.557] \\
-			Mean $\log w(\mathbf{x}_{\mathrm{test}})$ & $+0.185$ $[-0.054, 0.405]$ & 0.604 [0.433, 0.753] \\
-			Riemannian dist.\ to source mean & $+0.196$ $[-0.037, 0.406]$ & 0.575 [0.421, 0.721] \\
-			\bottomrule
-		\end{tabular}
+		\footnotesize
+		\setlength{\tabcolsep}{6pt}
+		\adjustbox{max width=\textwidth}{%
+			\begin{tabular}{lcc}
+				\toprule
+				\textbf{\makecell[l]{Unlabeled Predictor\\(\texttt{csp\_raw})}} & \textbf{\makecell{Spearman $\rho$\\(Within-DS Ranks)}} & \textbf{\makecell{LOSO AUC\\{[95\% CI]}}} \\
+				\midrule
+				$\mathrm{ESS}/n_{\mathrm{src}}$ & $-0.178$ $[-0.389, 0.057]$ & 0.542 [0.367, 0.694] \\
+				OOF Domain AUC & $+0.220$ $[-0.012, 0.429]$ & 0.411 [0.259, 0.557] \\
+				Mean $\log w(\mathbf{x}_{\mathrm{test}})$ & $+0.185$ $[-0.054, 0.405]$ & 0.604 [0.433, 0.753] \\
+				Riemannian dist.\ to source mean & $+0.196$ $[-0.037, 0.406]$ & 0.575 [0.421, 0.721] \\
+				\bottomrule
+		\end{tabular}}
 	\end{table}
 	
 \end{document}
