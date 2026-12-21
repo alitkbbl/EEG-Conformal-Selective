@@ -1,298 +1,122 @@
-<div align="center">
+# Uncertainty, Calibration, and Conformal Selective Classification under Cross-Subject Shift in Motor Imagery EEG
 
-# Statistical Evaluation of Uncertainty, Probability Calibration, and Conformal Selective Classification under Cross-Subject Distribution Shift in Motor Imagery EEG
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white" alt="Python"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <a href="https://github.com/NeuroTechX/moabb"><img src="https://img.shields.io/badge/Data-MOABB-0A7BBB" alt="MOABB"></a>
+  <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-EEGNet-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch"></a>
+  <img src="https://img.shields.io/badge/Uncertainty-Conformal%20Prediction-8A2BE2" alt="Conformal Prediction">
+</p>
 
-[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![MOABB](https://img.shields.io/badge/Data-MOABB-0A7BBB)](https://github.com/NeuroTechX/moabb)
-[![MNE](https://img.shields.io/badge/MNE--Python-EEG-5B8DB8)](https://mne.tools/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-EEGNet-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![SciPy](https://img.shields.io/badge/SciPy-Wilcoxon%20%7C%20Bootstrap-8CAAE6?logo=scipy&logoColor=white)](https://scipy.org/)
-[![Conformal Prediction](https://img.shields.io/badge/Uncertainty-Conformal%20Prediction%20%7C%20CRC-8A2BE2)](#conformal-prediction-strategies)
-[![Calibration](https://img.shields.io/badge/Calibration-Platt%20%7C%20Isotonic%20%7C%20Temperature-2E8B57)](#classifier-and-post-hoc-calibration)
-[![Features](https://img.shields.io/badge/Models-CSP%20%7C%20EA%20%7C%20Tangent%20Space%20%7C%20EEGNet-C0392B)](#feature-pipelines-and-models)
-[![Statistics](https://img.shields.io/badge/Stats-Paired%20Wilcoxon%20%2B%20Holm-34495E)](#-metrics-and-statistical-testing)
 
-**A leakage-free, subject-level audit of probability calibration, split conformal prediction, density-ratio weighting, conformal risk control, and selective classification across 72 subjects and 3 public MI-EEG benchmarks, from linear and Riemannian pipelines to EEGNet.**
+Code and results for the paper *"Statistical Evaluation of Uncertainty, Probability Calibration, and Conformal Selective Classification under Cross-Subject Distribution Shift in Motor Imagery EEG"*.
 
-[Paper (PDF)](result/paper.pdf) · [Proposal](proposal/Proposal_University.pdf) · [Results](#-results) · [Quick Start](#-quick-start)
+This is a leakage-free, subject-level audit of probability calibration, split conformal prediction, density-ratio weighting, conformal risk control (CRC), and selective classification. It covers 72 subjects from 3 public MI-EEG benchmarks and spans linear, Riemannian, and EEGNet pipelines.
 
-</div>
+> 📄 **Full methodology, results, and discussion:** **[Read the complete paper →](result/paper.pdf)**
 
----
+## Overview
 
-## 📑 Table of Contents
+Cross-subject EEG decoders are usually judged by mean accuracy. This study asks a different question: when a decoder is applied to an unseen user, can its probabilities and conformal prediction sets be trusted for that individual?
 
-- [Overview](#-overview)
-- [Key Findings](#-key-findings)
-- [Research Questions](#-research-questions)
-- [Method](#-method)
-  - [Feature Pipelines and Models](#feature-pipelines-and-models)
-  - [Classifier and Post-Hoc Calibration](#classifier-and-post-hoc-calibration)
-  - [Conformal Prediction Strategies](#conformal-prediction-strategies)
-  - [Few-Shot Theory](#few-shot-theory)
-  - [Selective Classification and CRC](#selective-classification-and-crc)
-- [Datasets](#-datasets)
-- [Validation Protocols](#-validation-protocols)
-- [Metrics and Statistical Testing](#-metrics-and-statistical-testing)
-- [Quick Start](#-quick-start)
-- [Reproducing the Results](#-reproducing-the-results)
-- [Known Caveats](#-known-caveats)
-- [License](#-license)
-- [Contact](#-contact)
+We evaluate, under leave-one-subject-out (LOSO):
 
----
+- Post-hoc calibration (Platt, isotonic, temperature scaling)
+- Split conformal prediction and its variants (covariance-weighted, Mondrian, cross-fitted density-ratio weighting)
+- Shift diagnostics (domain AUC, effective sample size)
+- Feature-space alignment (Euclidean Alignment, Riemannian tangent space)
+- Few-shot recalibration of the conformal threshold, with exact Beta-Binomial theory
+- Conformal selective classification (singleton abstention, fixed and matched thresholds, unconditional CRC)
+- Deep decoders (EEGNet-8,2 and EA-EEGNet, 5 seeds)
 
-## 🔍 Overview
+The main study uses transparent linear pipelines (CSP, EA-CSP, tangent space with logistic regression) so that results are not confounded by over-parameterized networks. EEGNet is added as a final check.
 
-Brain–computer interfaces (BCIs) based on EEG motor imagery (MI) suffer from strong **inter-subject distribution shift**. Cross-subject studies using Leave-One-Subject-Out (LOSO) evaluation mostly report *mean accuracy*, and rarely ask whether predicted probabilities are well calibrated or whether finite-sample uncertainty sets stay reliable for **each individual user**.
+**Scale:** 72 subjects · 14,712 trials · 3 benchmarks · 5 conformal strategies · 3 feature pipelines · 2 deep decoders.
 
-This repository contains the code, results, and paper for a systematic, leakage-free evaluation of:
+## Key Findings
 
-- **Post-hoc probability calibration** (Platt scaling, isotonic regression, temperature scaling)
-- **Split conformal prediction (CP)** and its variants (covariance-weighted, Mondrian/class-conditional, and five-fold cross-fitted Tibshirani density-ratio weighting)
-- **Shift diagnostics** (out-of-fold domain AUC and Effective Sample Size)
-- **Geometric feature-space alignment** (Euclidean Alignment and Riemannian tangent space)
-- **Few-shot target recalibration** (random and chronological), with exact Beta-Binomial theory and a minimum target budget `n_min`
-- **Conformal selective classification** (singleton abstention, fixed thresholding, source-matched thresholding, and unconditional Conformal Risk Control)
-- **Deep-learning generalization** (five-seed EEGNet-8,2 and EA-EEGNet)
+1. **Mean coverage hides subject-level failure.** At nominal 90% coverage, mean LOSO coverage stays near 90%, but inter-subject SD grows five- to nine-fold (1.2–1.3 pp within-subject vs. 6.2–12.7 pp under LOSO). Across 72 subjects, 22.2% (16/72) of unseen users are under-covered (< 85%), versus 0% within-subject.
+2. **Zero-shot fixes do not help.** Platt, isotonic, and temperature scaling do not significantly improve cross-subject ECE. Mondrian, covariance-weighted, and density-ratio CP do not stabilize coverage (pooled p_holm ≥ 0.171).
+3. **Support mismatch explains why.** In raw CSP/TS spaces, target subjects are almost perfectly separable from sources (domain AUC ≈ 0.92) and ESS collapses to 3.4%–10.9% of the source size. EA restores overlap (ESS/n_src = 75.9% for EA-CSP), yet about 21% of users stay under-covered, which points to residual conditional shift P(Y | X).
+4. **Few target trials restore validity in expectation.** Recalibrating only the conformal threshold on n = 10 labeled target trials removes seed-averaged under-coverage. Bounding single-run risk below δ = 0.10 or 0.05 needs n ≥ 60 or n ≥ 110 trials.
+5. **Conformal abstention is practical.** Singleton abstention lowers pooled selective risk from 37.7% to 28.9% (p_holm < 0.001) at a 34.7% decisive rate, whereas a fixed 0.90 threshold collapses to 1.7%. Unconditional CRC meets its target on average, but 22.2%–37.5% of users still exceed it.
+6. **Findings generalize to EEGNet.** Per-subject coverage dispersion persists (SD 5.7–8.2 pp; 11.1%–33.3% under-covered), and EA raises EEGNet accuracy by 5.2–5.9 pp.
+7. **Benchmark audit.** In Cho2017 as loaded through MOABB, trials are stored grouped by class, so naive chronological slicing is invalid (see [Known Caveats](#known-caveats)).
 
-The main study uses transparent linear pipelines (CSP + L2-regularized logistic regression, EA-CSP, and Riemannian tangent space) so that the statistical behavior of calibration and conformal prediction is not confounded by over-parameterized networks. EEGNet is then added as a final check that the findings are not an artifact of linear decoders.
-
-**Scale of the study:** 72 independent subjects · 14,712 trials · 3 public benchmarks · 5 conformal strategies · 3 feature pipelines · 2 deep decoders (5 seeds each).
-
----
-
-## 🎯 Key Findings
-
-1. **Mean coverage hides subject-level failure.** At nominal 90% coverage (α = 0.10), mean LOSO coverage stays close to 90%, but inter-subject coverage SD grows **five- to nine-fold** (from 1.2–1.3 pp within-subject to 6.2–12.7 pp under LOSO). Pooled across 72 subjects, **22.2% (16/72)** of unseen users are under-covered (< 85%), versus **0%** within-subject. The breakdown persists across thresholds (80%–88%) and nominal levels (α ∈ {0.05, 0.10, 0.20}).
-
-2. **Zero-shot fixes do not help.** Platt scaling, isotonic regression, and temperature scaling do not significantly improve cross-subject ECE. Mondrian CP, heuristic covariance weighting, and cross-fitted density-ratio weighting do not stabilize coverage (p_holm ≥ 0.171 pooled). Density-ratio weighting even *worsens* coverage deviation on TS (p_holm = 0.003).
-
-3. **Why they fail: support mismatch.** In raw CSP/TS spaces, target subjects are almost perfectly separable from the sources (domain AUC ≈ 0.92), and ESS collapses to **3.4%–10.9%** of the source size. EA restores overlap (ESS/n_src = **75.9%** for EA-CSP), yet ~21% of users stay under-covered, which points to residual conditional shift P(Y | X).
-
-4. **Alignment helps, in a dataset-dependent way.** On the largest cohort (Cho2017, N = 49), EA and TS significantly reduce coverage deviation (p_holm = 0.012 and 0.005). EA also cuts the class-conditional coverage gap from **17.9% to 7.4%** and raises accuracy from 60.5% to 66.0%.
-
-5. **A handful of target trials restores validity in expectation.** Recalibrating only the conformal threshold on **n = 10** labeled target trials (classifier frozen) eliminates seed-averaged subject under-coverage (0%). Single-run risk follows the exact Beta-Binomial theory (within 0.0–1.7 pp), and bounding it below δ = 0.10 or 0.05 needs **n ≥ 60** or **n ≥ 110** target trials. EA + few-shot yields significantly smaller sets at every budget (p_holm < 0.001 pooled).
-
-6. **Conformal abstention is practical.** Singleton abstention lowers pooled LOSO selective risk from **37.7% to 28.9%** (p_holm < 0.001) at a **34.7%** decisive rate, while a fixed threshold (max p̂ ≥ 0.90) collapses to **1.7%**. Unconditional CRC hits its target false-decisive rate on average (4.9% / 10.0% / 14.6%), but **22.2%–37.5%** of users still exceed it.
-
-7. **The findings generalize to deep decoders.** With EEGNet-8,2 and EA-EEGNet (5 seeds, BNCI cohorts), per-subject coverage dispersion persists (SD 5.7–8.2 pp; 11.1%–33.3% under-covered). EA significantly raises EEGNet accuracy (+5.2 to +5.9 pp, p_holm ≤ 0.023), and temperature scaling gives no significant cross-subject gain.
-
-8. **Benchmark audit.** In Cho2017 as loaded through MOABB, trials are stored grouped by class (100% of subjects are single-class in the first 10–80 trials), so naive chronological slicing is invalid. Chronological analyses are therefore restricted to BNCI2014-001 and BNCI2014-002, where no significant group-level drift is found (p ≥ 0.395).
-
----
-
-## ❓ Research Questions
-
-| # | Question |
-|---|----------|
-| RQ1 | How much does moving from within-subject to LOSO degrade calibration and per-subject conformal coverage when calibration-set sizes are matched? |
-| RQ2 | Do post-hoc calibrators (Platt, isotonic, temperature scaling) transfer reliably across subjects? |
-| RQ3 | Is the instability caused by the *threshold* (weighted / Mondrian / density-ratio CP) or by *feature-space bias* (EA / TS alignment)? Do ESS and domain-AUC diagnostics explain it? |
-| RQ4 | How many labeled target trials restore conformal validity without retraining, and does intra-session drift matter? |
-| RQ5 | Does conformal singleton abstention beat fixed confidence thresholding, and does unconditional CRC control risk per user? |
-| RQ6 | Do these findings persist in end-to-end deep decoders (EEGNet-8,2, EA-EEGNet)? |
-
----
-
-## 🧪 Method
-
-### Feature Pipelines and Models
-
-The three linear/Riemannian pipelines share the same downstream classifier. EEGNet is trained end-to-end.
+## Method
 
 | Pipeline | Description |
 |----------|-------------|
-| **CSP** (primary) | Trial covariances (band-pass 8–30 Hz, resampled to 128 Hz, trace-normalized, ridge-regularized). CSP with M = 6 filters fitted strictly on training data; normalized log-variance features. |
-| **EA-CSP** | Euclidean Alignment (He and Wu): each subject's covariances are whitened by that subject's mean covariance before CSP, classification, and CP. |
-| **TS** | Riemannian tangent-space projection at a reference SPD matrix fitted on training data only. On 64-channel Cho2017, 24 sensorimotor channels are used and training trials are capped at 60 per source subject. |
-| **EEGNet-8,2 / EA-EEGNet** | EEGNet (F₁ = 8, D = 2, F₂ = 16, temporal kernel 64, dropout 0.5) on preprocessed raw epochs, with and without per-subject raw-epoch EA. Hyperparameters locked upfront (80 epochs, AdamW, cosine schedule, batch size 64, no early stopping), averaged over 5 seeds (42–46) per subject. BNCI cohorts only. |
+| **CSP** | Band-pass 8–30 Hz, 128 Hz, trace-normalized covariances; CSP with 6 filters fitted on training data only |
+| **EA-CSP** | Euclidean Alignment of each subject's covariances before CSP |
+| **TS** | Riemannian tangent-space features; 24 sensorimotor channels and ≤ 60 training trials per source subject on Cho2017 |
+| **EEGNet-8,2 / EA-EEGNet** | End-to-end CNN, hyperparameters locked upfront (80 epochs, AdamW, no early stopping), 5 seeds; BNCI cohorts only |
 
-### Classifier and Post-Hoc Calibration
+**Classifier.** Standardized features and L2-regularized logistic regression, with regularization tuned by inner CV on the training set.
 
-- **Classifier:** standardized features → L2-regularized logistic regression. The regularization strength is tuned by inner cross-validation strictly inside the training set.
-- **Post-hoc calibrators:** Platt scaling and isotonic regression, fitted only on the calibration split. For EEGNet, scalar **temperature scaling** is fitted on cross-fitted source out-of-fold logits.
-- **Conformal input:** split CP is applied to the *raw* probabilities, not the post-calibrated ones, to avoid data reuse. Since temperature scaling is strictly monotone, it leaves binary CP sets 100% identical (verified across all 230 fits).
+**Conformal prediction.** Nonconformity score `s(x, y) = 1 − p̂_y(x)` at α = 0.10, applied to raw (uncalibrated) probabilities. Compared strategies: standard split CP, covariance-weighted CP, Mondrian CP, density-ratio weighted CP (five-fold cross-fitted), and random or chronological few-shot target CP.
 
-### Conformal Prediction Strategies
+**Few-shot theory.** Under exchangeability, coverage given the calibration set follows `Beta(k, n + 1 − k)`. Single-run under-coverage on a finite test set follows a Beta-Binomial distribution, from which the minimum budget `n_min(α, ε, δ)` is derived.
 
-At α = 0.10 with nonconformity score `s(x, y) = 1 - p̂_y(x)`, the following strategies are compared:
+**Selective classification.** A prediction is decisive iff the conformal set is a singleton. Five rules are compared: no abstention, fixed threshold, source-matched threshold, CP-singleton, and unconditional CRC. CRC controls the unconditional false-decisive rate, not the conditional selective risk.
 
-| Strategy | Idea | Formal guarantee under shift |
-|----------|------|------------------------------|
-| **Standard split CP** | Pooled source calibration scores, finite-sample quantile | Only under exchangeability |
-| **Covariance-weighted CP** | Source trials weighted by Riemannian distance of their subject prototype to the unlabeled target prototype (γ = 2.0) | None (empirical heuristic) |
-| **Mondrian (class-conditional) CP** | Separate quantile per class | Class-conditional, only under exchangeability |
-| **Density-ratio weighted CP (Tibshirani)** | Five-fold cross-fitted domain classifier gives weights w = p̂(D=1\|z) / (1 − p̂(D=1\|z)), clipped at the 99th percentile; evaluated in `csp_raw`, `csp_ea`, `ts_raw`, `ts_ea` | Covariate shift only; weights are estimated |
-| **Random few-shot target CP** | n ∈ {10, 20, 40, 80, 120, 160} class-stratified labeled target trials recalibrate the threshold (30 seeds), with size-matched source controls | Marginal, on the target distribution |
-| **Chronological few-shot target CP** | First n trials in acquisition order recalibrate the threshold (BNCI only) | Marginal, sensitive to drift |
+**Validation.** Within-subject (3 × stratified 5-fold) and LOSO with subject-level cross-fitting, plus size-matched LOSO to separate the effect of shift from calibration-set size.
 
-As shift diagnostics (not formal proofs), the study records out-of-fold domain AUC and `ESS = (Σw)² / Σw²`.
+**Statistics.** Subjects are the sampling units. Paired Wilcoxon signed-rank tests with Holm–Bonferroni correction, 95% subject-level cluster-bootstrap CIs (5,000 resamples), and Clopper–Pearson intervals for proportions.
 
-> 💡 **Transductive steps:** two steps use *unlabeled* target features, never labels: the per-subject mean covariance in EA, and the domain classifier in density-ratio weighted CP.
+## Datasets
 
-### Few-Shot Theory
+All data are loaded through [MOABB](https://github.com/NeuroTechX/moabb) with balanced classes.
 
-Under exchangeability, the conditional coverage given the calibration set follows `Beta(k, n + 1 − k)` with `k = ceil((n+1)(1−α))`. For a finite test set of m trials, the exact single-run under-coverage probability follows a **Beta-Binomial** distribution. The study validates this against empirical runs and derives the stable minimum budget `n_min(α, ε = 0.05, δ)` that bounds `P(Cov < 1 − α − ε) ≤ δ`.
+| Dataset | Subjects | Channels | Task | Total trials |
+|---------|:--------:|:--------:|------|:------------:|
+| BNCI2014-002 | 14 | 15 | Right hand vs. feet | 2,240 |
+| BNCI2014-001 | 9 | 22 | Left vs. right hand | 2,592 |
+| Cho2017 | 49 | 64 | Left vs. right hand | 9,880 |
+| **Total** | **72** | | | **14,712** |
 
-### Selective Classification and CRC
+Cho2017 excludes subjects 32, 46, and 49 (corrupted data per MOABB documentation).
 
-A prediction is *decisive* if and only if the conformal set is a singleton. Otherwise the system abstains. In the binary case, singleton acceptance is mathematically equivalent to thresholding `max p̂` (0 mismatches across all 216 subject–pipeline pairs), so the trial ranking, risk–coverage curve, and AURC coincide with confidence thresholding. Five rules are compared: no abstention, fixed threshold (≥ 0.90), source-matched threshold, CP-singleton, and **unconditional Conformal Risk Control (CRC)** for r ∈ {0.05, 0.10, 0.15}.
-
-> 💡 CRC controls the *unconditional* false-decisive rate `E[1(decisive ∧ error)]` under pooled-source exchangeability, not the conditional selective risk `P(error | decisive)`. The practical benefit of CP is a **calibrated operating point** instead of an arbitrary fixed threshold.
-
----
-
-## 📊 Datasets
-
-All data are loaded through [MOABB](https://github.com/NeuroTechX/moabb). Class balance is exactly 50/50 per subject.
-
-| Dataset | Subjects (N) | Channels | Task | Trials / subject | Total trials |
-|---------|:-----------:|:--------:|------|:----------------:|:------------:|
-| **BNCI2014-002** | 14 | 15 | Right hand vs. feet | 160 | 2,240 |
-| **BNCI2014-001** | 9 | 22 | Left hand vs. right hand | 288 (2 sessions pooled) | 2,592 |
-| **Cho2017** | 49 | 64 | Left hand vs. right hand | 200–240 | 9,880 |
-| **Total** | **72** | | | | **14,712** |
-
-Cho2017 excludes subjects 32, 46, and 49 (corrupted data per benchmark documentation). EEGNet experiments run on the two BNCI cohorts only.
-
----
-
-## ✅ Validation Protocols
-
-- **Within-Subject (WS):** 3 repeats of stratified 5-fold CV per subject (3 folds train, 1 fold calibration, 1 fold test).
-- **LOSO with subject-level cross-fitting:** each source subject's nonconformity scores come from a model fitted on the remaining N − 2 source subjects (in the spirit of cross-conformal prediction). The pooled scores form the calibration set, and the deployed model is fitted on all N − 1 source subjects. For EEGNet, out-of-fold source logits use K = 4 subject-level folds.
-- **Size-matched LOSO:** the LOSO calibration set is class-stratified subsampled to the WS calibration size over 100 repeated draws, which isolates the effect of distribution shift from calibration-set size.
-
----
-
-## 📐 Metrics and Statistical Testing
-
-**Metrics:** accuracy, ECE (10 equal-width bins), Brier score, log-loss, marginal coverage, absolute coverage deviation `|Cov − 0.90|`, class-conditional coverage gap, average set size, subject-level and single-run under-coverage rate (coverage < 85%), ESS and domain AUC, decisive rate, unconditional false-decisive rate, conditional selective risk, and AURC.
-
-**Statistics:** subjects are the independent sampling units, and repeated seeds or draws are averaged per subject before any test. Pairwise comparisons use two-sided paired Wilcoxon signed-rank tests with Holm–Bonferroni correction within pre-defined families, plus 95% subject-level cluster-bootstrap confidence intervals (5,000 resamples) and exact Clopper–Pearson intervals for under-coverage proportions.
-
----
-
-## 🚀 Quick Start
-
-### 1. Clone the repository
+## Quick Start
 
 ```bash
 git clone https://github.com/alitkbbl/EEG-Conformal-Selective.git
 cd EEG-Conformal-Selective
-```
 
-### 2. Create an environment
-
-Using `conda`:
-
-```bash
 conda create -n eeg-conformal python=3.10 -y
 conda activate eeg-conformal
-```
-
-Or using `venv`:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate        # macOS / Linux
-# .venv\Scripts\activate         # Windows
-```
-
-### 3. Install dependencies
-
-```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run the main experiment
+MOABB downloads the datasets automatically on first run (internet connection and several GB of disk space required).
 
-```bash
-python src/bci_conformal_experiments.py
-```
-
-> 📥 **First run:** MOABB downloads the three datasets automatically (BNCI2014-001, BNCI2014-002, Cho2017). This needs an internet connection and several GB of disk space, and may take a while.
-
-### 5. Run the extension experiments
-
-```bash
-python src/run_extensions_part2.py --quick           # small test: 4 subjects per dataset
-python src/run_extensions_part2.py --section 1,2,3,4 # CPU sections
-python src/run_extensions_part2.py --section 5       # EEGNet (GPU)
-```
-
-> 🖥️ **Colab:** upload the script and prefix commands with `!`. Section 5 needs a GPU runtime (Runtime → Change runtime type → GPU). Results are written to Google Drive by default.
-
----
-
-## 🔁 Reproducing the Results
+## Reproducing the Results
 
 | Step | Command | Output |
 |------|---------|--------|
-| Run the main experiments (WS, LOSO, calibration, CP variants, few-shot, selective) | `python src/bci_conformal_experiments.py` | Raw experiment outputs |
-| Run the extensions (sections 1–4 on CPU, section 5 EEGNet on GPU) | `python src/run_extensions_part2.py` | `claude_ext_results/` |
-| Build paper-ready tables and figures | `python src/make_for_journal.py` | `result/tables/`, `result/figures/` |
-| Interactive run | open `src/run.ipynb` in Jupyter | Same pipeline in notebook form |
+| Main experiments (WS, LOSO, calibration, CP variants, few-shot, selective) | `python src/bci_conformal_experiments.py` | Raw experiment outputs |
+| Extensions: sections 1–4 (CPU) | `python src/run_extensions_part2.py --section 1,2,3,4` | `claude_ext_results/` |
+| Extensions: section 5, EEGNet (GPU) | `python src/run_extensions_part2.py --section 5` | `claude_ext_results/` |
+| Paper tables and figures | `python src/make_for_journal.py` | `result/tables/`, `result/figures/` |
 
+A notebook version of the pipeline is available at `src/run.ipynb`.
 
-### Extension script options
+Useful flags for `run_extensions_part2.py`: `--quick` (4 subjects per dataset, for a smoke test), `--datasets`, `--eegnet-seeds N`, `--report-only` (rebuild the report from cache), `--force` (ignore cache), `--out PATH`. Interrupted runs resume from `cache/`. Run `--help` for the full list.
 
-`run_extensions_part2.py` saves everything in one folder (`claude_ext_results`):
+**Leakage-free design.** CSP filters, tangent-space references, scalers, and hyperparameters are fitted on training data only. Calibrators and conformal quantiles use the calibration split only. LOSO calibration scores come from cross-fitted, out-of-subject models, and the covariance-weighting hyperparameter (γ = 2.0) is fixed a priori. Two steps use *unlabeled* target features (never labels): the per-subject mean covariance in EA and the domain classifier in density-ratio CP.
 
-| Path | Content |
-|------|---------|
-| `extension_results_report.md` | The final report |
-| `figures/` | PNG and PDF figures |
-| `cache/` | Saved results; if a run stops, the same command resumes where it stopped |
-| `logs/` | Run logs |
+## Known Caveats
 
-| Option | What it does |
-|--------|--------------|
-| `--quick` | Small version (4 subjects per dataset), saved in `claude_ext_results_quick` |
-| `--section 1,2,3,4` / `--section 5` | Run only the listed sections (sections 1–4: CPU, section 5: EEGNet on GPU) |
-| `--eegnet-seeds N` | Number of EEGNet seeds for section 5 (default 5: seeds 42–46) |
-| `--datasets BNCI2014_002,Cho2017` | Run only these datasets |
-| `--report-only` | Rebuild the report from the cache without recomputing |
-| `--out PATH` | Choose the output folder |
-| `--force` | Ignore the cache and recompute |
-| `--no-drive` | Do not mount Google Drive |
-| `--allow-cpu` | Run section 5 without a GPU (very slow) |
+- **Cho2017 trial ordering.** MOABB returns Cho2017 trials grouped by class, not by acquisition time. Chronological few-shot and drift analyses are therefore restricted to BNCI2014-001 and BNCI2014-002. Details: [`NOTE_trial_order_invalid_chrono.md`](result/supplementary/NOTE_trial_order_invalid_chrono.md).
+- **Deep learning scope.** EEGNet experiments cover the two BNCI cohorts only; Cho2017 and multi-class MI are future work.
+- **Statistical power.** BNCI2014-001 (N = 9) and BNCI2014-002 (N = 14) have wide confidence intervals after correction; the strongest results are on Cho2017 (N = 49).
+- **Guarantees.** Covariance-weighted CP is a heuristic without a finite-sample guarantee under shift, density-ratio weights are estimated, and CRC controls risk on average rather than per user.
 
-To reuse old section 5 results, copy your old `cache/sec5/*.pkl` files into `claude_ext_results/cache/sec5/`, then run `--section 5` or `--report-only`. The saved results are used instead of retraining.
+## License
 
-### Leakage-free design
+Released under the [MIT License](LICENSE).
 
-- CSP filters, tangent-space reference, scalers, and classifier hyperparameters are fitted **only** on training data.
-- Calibrators and conformal quantiles are fitted **only** on the calibration split.
-- LOSO calibration scores come from cross-fitted, out-of-subject models, and domain-classifier weights are out-of-fold (0 self-weighted points).
-- EEGNet hyperparameters are locked upfront, with no early stopping or target-based validation.
-- The covariance-weighting hyperparameter (γ = 2.0) is fixed a priori, with no test-set tuning.
+## Contact
 
----
-
-## 🚧 Known Caveats
-
-- **Cho2017 trial ordering.** MOABB returns Cho2017 trials grouped by class rather than by acquisition time. Chronological few-shot and drift analyses are therefore run only on BNCI2014-001 and BNCI2014-002. See [`NOTE_trial_order_invalid_chrono.md`](result/supplementary/NOTE_trial_order_invalid_chrono.md).
-- **Chronological departures.** Although no group-level drift is significant (p ≥ 0.395), localized departures from exchangeability appear at n = 10 on BNCI2014-001 and n = 120 on BNCI2014-002.
-- **Deep learning scope.** EEGNet experiments are limited to BNCI2014-001 and BNCI2014-002 due to computational budget. Cho2017 and multi-class MI are future work.
-- **Statistical power.** BNCI2014-001 (N = 9) and BNCI2014-002 (N = 14) have wide confidence intervals after multiplicity correction. The strongest significance results are on Cho2017 (N = 49).
-- **Covariance-weighted CP** is an empirical heuristic with no formal finite-sample guarantee under distribution shift, and density-ratio weights are estimated, not known.
-- **CRC scope.** CRC controls the unconditional false-decisive rate on average, not per user and not the conditional selective risk.
-
----
-
-## 📜 License
-
-This project is released under the [MIT License](LICENSE).
-
----
-
-## 📬 Contact
-
-**Ali Taghizadeh** (first author)
-Department of Mathematics and Computer Science, Amirkabir University of Technology (Tehran Polytechnic), Tehran, Iran
-
-- GitHub: [@alitkbbl](https://github.com/alitkbbl)
-- Email: [alitaghi8305@gmail.com](mailto:alitaghi8305@gmail.com)
+**Ali Taghizadeh**, Department of Mathematics and Computer Science, Amirkabir University of Technology (Tehran Polytechnic)
+GitHub: [@alitkbbl](https://github.com/alitkbbl) · Email: [alitaghi8305@gmail.com](mailto:alitaghi8305@gmail.com)
